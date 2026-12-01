@@ -561,7 +561,8 @@ class Mesh:
                 n_negative_verts, return_face_idx=True
             )
             face_vertices = m.faces[negative_face_idx]
-            dist2 = (face_vertices - negative_verts[:, None, :]).pow(2).sum(dim=-1)
+            face_vertex_pos = m.verts[face_vertices]
+            dist2 = (face_vertex_pos - negative_verts[:, None, :]).pow(2).sum(dim=-1)
             nearest_choice = dist2.argmin(dim=1)
             nearest_verts_idx = face_vertices[
                 torch.arange(n_negative_verts, device=device),

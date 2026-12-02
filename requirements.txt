@@ -2,7 +2,7 @@
 --extra-index-url https://download.pytorch.org/whl/cu128
 
 torch==2.8.0
-torchvision==0.22.1
+torchvision==0.23.0
 
 # Core inference
 diffusers==0.38.0
